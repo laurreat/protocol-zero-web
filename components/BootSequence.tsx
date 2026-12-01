@@ -10,47 +10,65 @@ const BOOT_LINES = [
   "> LOADING MAIN MENU ... READY",
 ];
 
+const LINE_INTERVAL_MS = 360;
+// Pause at 100 % so the final line and full meter are readable before closing.
+const HOLD_AFTER_COMPLETE_MS = 700;
+const REDUCED_MOTION_HOLD_MS = 400;
+
 export default function BootSequence() {
   const [visible, setVisible] = useState(true);
   const [linesShown, setLinesShown] = useState(0);
+  const complete = linesShown >= BOOT_LINES.length;
 
   const dismiss = useCallback(() => {
     try {
       sessionStorage.setItem("pz:booted", "1");
     } catch {
-      // Storage can be blocked; the sequence is still dismissible.
+      // Storage can be blocked; the sequence still closes.
     }
     setVisible(false);
   }, []);
 
+  // Skip the sequence entirely when it already ran in this session.
   useEffect(() => {
     try {
       if (sessionStorage.getItem("pz:booted") === "1") {
         setVisible(false);
-        return;
       }
     } catch {
-      // Continue with the sequence when storage is unavailable.
+      // Storage unavailable: play the sequence.
     }
+  }, []);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  // Reveal one line at a time.
+  useEffect(() => {
+    if (!visible || complete) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduced) {
       setLinesShown(BOOT_LINES.length);
       return;
     }
 
     const timer = window.setInterval(() => {
-      setLinesShown((count) => {
-        if (count >= BOOT_LINES.length) {
-          window.clearInterval(timer);
-          return count;
-        }
-        return count + 1;
-      });
-    }, 360);
+      setLinesShown((count) => Math.min(count + 1, BOOT_LINES.length));
+    }, LINE_INTERVAL_MS);
 
     return () => window.clearInterval(timer);
-  }, []);
+  }, [visible, complete]);
 
+  // Close automatically once the bar is full.
+  useEffect(() => {
+    if (!visible || !complete) return;
+
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const hold = reduced ? REDUCED_MOTION_HOLD_MS : HOLD_AFTER_COMPLETE_MS;
+    const timer = window.setTimeout(dismiss, hold);
+
+    return () => window.clearTimeout(timer);
+  }, [visible, complete, dismiss]);
+
+  // ESC (or click) still skips manually.
   useEffect(() => {
     if (!visible) return;
     const onKeyDown = (event: KeyboardEvent) => {
@@ -73,7 +91,7 @@ export default function BootSequence() {
           {BOOT_LINES.slice(0, linesShown).map((line) => (
             <p key={line}>{line}</p>
           ))}
-          {linesShown < BOOT_LINES.length && <p className="pz-boot__cursor">_</p>}
+          {!complete && <p className="pz-boot__cursor">_</p>}
         </div>
         <div className="pz-boot__meter" aria-hidden="true">
           <span style={{ width: `${(linesShown / BOOT_LINES.length) * 100}%` }} />
