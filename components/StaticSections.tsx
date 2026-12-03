@@ -1,12 +1,21 @@
-import { gameMeta, improvements, runSteps } from "@/lib/site-data";
+import {
+  descriptionBlocks,
+  gameMeta,
+  improvements,
+  runSteps,
+  team,
+  teamMeta,
+} from "@/lib/site-data";
 
 const navigation = [
   { href: "#inicio", label: "INICIO" },
+  { href: "#juego", label: "JUEGO" },
   { href: "#mision", label: "MISIÓN" },
   { href: "#paso-a-paso", label: "PASO A PASO" },
   { href: "#mecanicas", label: "MECÁNICAS" },
   { href: "#controles", label: "CONTROLES" },
   { href: "#galeria", label: "GALERÍA" },
+  { href: "#equipo", label: "EQUIPO" },
   { href: "#enlaces", label: "ENLACES" },
 ];
 
@@ -109,6 +118,63 @@ export function ImprovementsSection() {
             <p>{item.text}</p>
           </article>
         ))}
+      </div>
+    </section>
+  );
+}
+
+export function GameDescriptionSection() {
+  return (
+    <section className="pz-section" id="juego">
+      <div className="pz-section__head">
+        <p className="pz-eyebrow">00 / EL JUEGO</p>
+        <h2>Qué es PROTOCOL: ZERO</h2>
+        <p>Narrativa, mecánicas y público objetivo del proyecto, tal como se definieron en las tareas anteriores del curso.</p>
+      </div>
+      <div className="pz-description">
+        {descriptionBlocks.map((block) => (
+          <article key={block.code} className="pz-description__block">
+            <span className="pz-improvement__code">{block.code}</span>
+            <h3>{block.title}</h3>
+            <p>{block.text}</p>
+            <ul>
+              {block.points.map((point) => (
+                <li key={point}>{point}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  );
+}
+
+export function TeamSection() {
+  return (
+    <section className="pz-section pz-section--alt" id="equipo">
+      <div className="pz-section__head">
+        <p className="pz-eyebrow">05 / EQUIPO</p>
+        <h2>Equipo de desarrollo</h2>
+        <p>Grupo {teamMeta.group} del curso {teamMeta.course}, con acompañamiento del tutor asignado.</p>
+      </div>
+      <div className="pz-team">
+        <ul className="pz-team__members">
+          {team.map((member) => (
+            <li key={member.name}>
+              <span className="pz-team__mark">P/Z</span>
+              <span>
+                <strong>{member.name}</strong>
+                <small>Integrante del grupo</small>
+              </span>
+            </li>
+          ))}
+        </ul>
+        <div className="pz-team__meta">
+          <p><span>TUTOR</span>{teamMeta.tutor}</p>
+          <p><span>PROGRAMA</span>Ingeniería Multimedia</p>
+          <p><span>ESCUELA</span>{teamMeta.school}</p>
+          <p><span>UNIVERSIDAD</span>{teamMeta.university}</p>
+        </div>
       </div>
     </section>
   );

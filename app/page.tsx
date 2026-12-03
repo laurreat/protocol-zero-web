@@ -4,12 +4,14 @@ import ControlsPanel from "@/components/ControlsPanel";
 import MissionConsole from "@/components/MissionConsole";
 import TelemetryStrip from "@/components/TelemetryStrip";
 import {
+  GameDescriptionSection,
   Hero,
   ImprovementsSection,
   LinksSection,
   RunStepsSection,
   SiteFooter,
   SiteHeader,
+  TeamSection,
 } from "@/components/StaticSections";
 
 export default function Home() {
@@ -20,6 +22,8 @@ export default function Home() {
       <main>
         <Hero />
         <TelemetryStrip />
+
+        <GameDescriptionSection />
 
         <section className="pz-section" id="mision">
           <div className="pz-section__head">
@@ -50,6 +54,8 @@ export default function Home() {
           </div>
           <CapturesGallery />
         </section>
+
+        <TeamSection />
 
         <LinksSection />
       </main>

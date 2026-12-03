@@ -9,6 +9,62 @@ export const gameMeta = {
   releases: "https://github.com/laurreat/PROTOCOLZERO/releases",
 } as const;
 
+export type DescriptionBlock = {
+  code: string;
+  title: string;
+  text: string;
+  points: string[];
+};
+
+export const descriptionBlocks: DescriptionBlock[] = [
+  {
+    code: "NARRATIVA",
+    title: "Una instalación a oscuras",
+    text: "PROTOCOL: ZERO es un videojuego para un jugador de exploración, sigilo y resolución de problemas en tiempo real. El jugador despierta sin memoria en una instalación tecnológica después de un apagón general y debe recuperar el funcionamiento de los sistemas, superar obstáculos y descubrir qué provocó la activación del protocolo ZERO.",
+    points: [
+      "Ciencia ficción y terror industrial en una instalación abandonada.",
+      "El Sector 01 se explora en vista cenital 2D, con narrativa contada por el entorno.",
+      "Los documentos y mensajes revelan el origen del protocolo ZERO.",
+    ],
+  },
+  {
+    code: "MECÁNICAS",
+    title: "Explorar, interactuar y sobrevivir",
+    text: "La interacción ocurre en tiempo real con el entorno, los NPC y los sistemas de la instalación. Cada acción modifica el estado del mundo: restaurar la energía abre accesos, pero también puede alertar a los drones.",
+    points: [
+      "Movimiento en ocho direcciones e interacción contextual con E.",
+      "Gestión de energía, terminales y puertas con estado propio.",
+      "Pulse Device para aturdir drones y Dash con sistema de ruido.",
+      "Drones con IA que patrullan, investigan y persiguen según la visión y el ruido.",
+    ],
+  },
+  {
+    code: "PÚBLICO",
+    title: "Para quién está pensado",
+    text: "El proyecto se dirige a jóvenes y adultos interesados en videojuegos de exploración, ciencia ficción, sigilo y resolución de desafíos. La interfaz prioriza la lectura clara del estado del mundo sin sacrificar la tensión de la exploración.",
+    points: [
+      "Jugadores de aventuras narrativas y sigilo en PC.",
+      "Público que valora la resolución de problemas sobre la acción directa.",
+      "Experiencia de un solo jugador, en Windows de 64 bits.",
+    ],
+  },
+];
+
+export const team = [
+  { name: "Sara Maily Campos Calderón" },
+  { name: "Margareth Yurani Hoyos Ordoñez" },
+  { name: "Angie Daniela Murcia Bernal" },
+  { name: "Luis Alberto Urrea Trujillo" },
+];
+
+export const teamMeta = {
+  group: "213030_40",
+  course: "Diseño Interactivo (213030)",
+  tutor: "Andrwis Giovanni De Los Rios Lentino",
+  school: "Escuela de Ciencias Básicas, Tecnologías e Ingenierías — ECBTI",
+  university: "Universidad Nacional Abierta y a Distancia — UNAD",
+} as const;
+
 export type Step = {
   id: string;
   code: string;
